@@ -1,4 +1,4 @@
-# WebMethods
+# WebTransit
 
 ![Static Badge](https://img.shields.io/badge/release-v.1.0.0-red)
 [![Codacy Badge](https://app.codacy.com/project/badge/Grade/bc7a98a0666f40daa9dd751e582d7342)](https://app.codacy.com?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
@@ -8,14 +8,14 @@ An RPC-oriented WebTransport server networking library for C++
 
 **samples/basic_server.cpp**
 ```cpp
-#include <server_socket.h>
+#include <web_transit.h>
 
 #include <format>
 #include <iostream>
 #include <string>
 
-using namespace web_methods::types;
-using namespace web_methods::data_sizes;
+using namespace web_transit::types;
+using namespace web_transit::data_sizes;
 
 enum class ClientMethods : MethodId {
   SendMessage = 0,
@@ -24,14 +24,14 @@ enum class ClientMethods : MethodId {
 };
 
 int main() {
-  web_methods::ServerSocket socket;
+  web_transit::ServerSocket socket;
 
   // set a flush threshold of 128 bytes to prevent memory overflow from oversized client streams
   socket.setMethodStreamLimit(ClientMethods::SendMessage, 128);
   //socket.setMethodStreamLimit(ClientMethods::SendMessage, 4 * MiB);
 
   // bind a lambda function synchronously over reliable transport (WebTransport bidirectional streams)
-  socket.onClientEvent(TransportType::Reliable, ExecutionModel::Sync, ClientMethods::SendMessage, [](const web_methods::ClientEvent &event) {
+  socket.onClientEvent(TransportType::Reliable, ExecutionModel::Sync, ClientMethods::SendMessage, [](const web_transit::ClientEvent &event) {
     const std::string message{event.stream.begin(), event.stream.end()};
     const std::string client{event.getClientAddress()};
 
@@ -58,7 +58,7 @@ int main() {
 }
 ```
 
-*WebMethods is currently very new and may lack documentation in areas,
+*WebTransit is currently very new and may lack documentation in areas,
 if there are any lacking QoL features and bugs please report it in issues.*
 
 # Features
@@ -85,12 +85,12 @@ if there are any lacking QoL features and bugs please report it in issues.*
     ```
 2. Git clone the library into your project
     ```bash
-    git clone --recurse-submodules https://github.com/de-wired/web-methods.git
+    git clone --recurse-submodules https://github.com/de-wired/web-transit.git
     ```
 3. Configure CMakeLists.txt
     ```cmake
-    add_subdirectory(web-methods)
+    add_subdirectory(web-transit)
     ```
     ```cmake
-    target_link_libraries(my-project PRIVATE web-methods)
+    target_link_libraries(my-project PRIVATE web_transit)
     ```
