@@ -11,7 +11,7 @@
 #include <span>
 #include <mutex>
 
-namespace web_methods {
+namespace web_transit {
 
 namespace types {
 

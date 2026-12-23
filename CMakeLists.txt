@@ -11,7 +11,7 @@ function(add_external_subproject name)
     add_subdirectory("${root}" "external_build/${name}" EXCLUDE_FROM_ALL)
 endfunction()
 
-project(web_methods VERSION 1.0.0 LANGUAGES C CXX)
+project(web_transit VERSION 1.0.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -43,25 +43,25 @@ target_include_directories(msquic INTERFACE
 
 add_external_subproject(libwtf)
 
-add_library(web_methods STATIC
+add_library(web_transit STATIC
         src/server_socket.cpp
         src/client_event.cpp
-        src/web_methods/tls.cpp
+        src/web_transit/tls.cpp
 )
 
-target_include_directories(web_methods PUBLIC include)
+target_include_directories(web_transit PUBLIC include)
 
-target_link_libraries(web_methods PUBLIC
+target_link_libraries(web_transit PUBLIC
         WebTransport::wtf
 )
 
-target_link_libraries(web_methods PRIVATE
+target_link_libraries(web_transit PRIVATE
         OpenSSL::Crypto
         msquic
 )
 
 if (WIN32)
-    target_link_libraries(web_methods PRIVATE ws2_32)
+    target_link_libraries(web_transit PRIVATE ws2_32)
 endif()
 
 add_subdirectory(samples)

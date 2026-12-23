@@ -7,9 +7,9 @@
     #include <netdb.h>
 #endif
 
-#include <server_socket.h>
+#include <web_transit.h>
 
-namespace web_methods {
+namespace web_transit {
 
 ClientEvent::ClientEvent(
   const std::span<const uint8_t> stream,

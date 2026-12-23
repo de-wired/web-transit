@@ -1,12 +1,12 @@
 
 #include <ranges>
 
-#include <server_socket.h>
+#include <web_transit.h>
 
 #include <cstring>
 #include <iostream>
 
-namespace web_methods {
+namespace web_transit {
 
 ServerSocket::StreamContext::StreamContext(
   const wtf_session_t &session,
@@ -204,9 +204,8 @@ void ServerSocket::sessionCallback(const wtf_session_event_t *session) {
     break;
 
   case WTF_SESSION_EVENT_STREAM_OPENED: {
-    auto *stream = session->stream_opened.stream;
-
-    auto *context = new StreamContext{
+    const auto stream = session->stream_opened.stream;
+    const auto context = new StreamContext{
       *session->session,
       *socket
     };
