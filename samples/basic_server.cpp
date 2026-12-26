@@ -38,11 +38,11 @@ int main() {
   // self sign a certificate and use the derived hash to allow secure authentication without a CA
   // https://www.w3.org/TR/webtransport/#dom-webtransportoptions-servercertificatehashes
   const std::string hash =
-    web_transit::TlsUtilities::selfSignCertificate(
+    web_transit::tls::selfSignCertificate(
+      "WebTransit Server",
       cert,
-      key,
-      "WebTransit Server"
-      );
+      key
+    );
 
   socket.applyCertificate(cert, key);
   socket.listen(8080, "0.0.0.0");

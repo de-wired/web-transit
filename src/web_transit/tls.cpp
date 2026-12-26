@@ -12,7 +12,7 @@
 #include <memory>
 #include <sstream>
 
-namespace web_transit {
+namespace web_transit::tls {
 
 namespace {
 
@@ -26,11 +26,11 @@ using X509Ext = std::unique_ptr<
 
 }
 
-std::string TlsUtilities::selfSignCertificate(
+std::string selfSignCertificate(
+  const std::string_view subjectName,
   const std::filesystem::path &certPath,
-  const std::filesystem::path &keyPath,
-  const std::string_view subjectName
-  ) {
+  const std::filesystem::path &keyPath
+) {
   const X509Cert cert{X509_new(), X509_free};
   const PKey key{EVP_EC_gen("P-256"), EVP_PKEY_free};
 

@@ -5,16 +5,12 @@
 #include <string_view>
 #include <filesystem>
 
-namespace web_transit {
+namespace web_transit::tls {
 
-class TlsUtilities {
-public:
-  static std::string selfSignCertificate(
-    const std::filesystem::path& certPath,
-    const std::filesystem::path& keyPath,
-    std::string_view subjectName
-    );
-
-};
+std::string selfSignCertificate(
+  std::string_view subjectName,
+  const std::filesystem::path& certPath,
+  const std::filesystem::path& keyPath
+);
 
 }
