@@ -11,7 +11,7 @@ function(add_external_subproject name)
     add_subdirectory("${root}" "external_build/${name}" EXCLUDE_FROM_ALL)
 endfunction()
 
-project(web_transit VERSION 1.0.0 LANGUAGES C CXX)
+project(web_transit VERSION 1.0.2 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
