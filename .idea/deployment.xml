@@ -5,18 +5,18 @@
       <paths name="Debian Clang (582925d3-be07-4139-b0f6-a1859566dbbb)">
         <serverdata>
           <mappings>
-            <mapping deploy="web_methods" local="$PROJECT_DIR$" />
+            <mapping deploy="web_transit" local="$PROJECT_DIR$" />
           </mappings>
           <excludedPaths>
             <excludedPath local="true" path="$PROJECT_DIR$/cmake-build-release-linux" />
-            <excludedPath local="true" path="$PROJECT_DIR$/cmake-build-release-linux" />
-            <excludedPath local="true" path="$PROJECT_DIR$/cmake-build-debug-windows" />
             <excludedPath local="true" path="$PROJECT_DIR$/cmake-build-debug-linux" />
-            <excludedPath local="true" path="$PROJECT_DIR$/cmake-build-debug-linux" />
-            <excludedPath local="true" path="$PROJECT_DIR$/cmake-build-debug-windows" />
             <excludedPath local="true" path="$PROJECT_DIR$/cmake-build-release-windows" />
             <excludedPath local="true" path="$PROJECT_DIR$/cmake-build-windows" />
+            <excludedPath local="true" path="$PROJECT_DIR$/cmake-build-release-linux" />
+            <excludedPath local="true" path="$PROJECT_DIR$/cmake-build-debug-windows" />
             <excludedPath local="true" path="$PROJECT_DIR$/cmake-build-release-windows" />
+            <excludedPath local="true" path="$PROJECT_DIR$/cmake-build-debug-windows" />
+            <excludedPath local="true" path="$PROJECT_DIR$/cmake-build-debug-linux" />
           </excludedPaths>
         </serverdata>
       </paths>

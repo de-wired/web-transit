@@ -9,6 +9,7 @@ An RPC-oriented WebTransport server networking library for C++
 **samples/basic_server.cpp**
 ```cpp
 #include <web_transit.h>
+#include <web_transit/tls.h>
 
 #include <format>
 #include <iostream>
@@ -43,9 +44,19 @@ int main() {
   const std::filesystem::path key{"server.key"};
   const std::filesystem::path cert{"server.crt"};
 
+  // self sign a certificate and use the derived hash to allow secure authentication without a CA
+  // https://www.w3.org/TR/webtransport/#dom-webtransportoptions-servercertificatehashes
+  const std::string hash =
+    web_transit::TlsUtilities::selfSignCertificate(
+      cert,
+      key,
+      "WebTransit Server"
+      );
+
   socket.applyCertificate(cert, key);
   socket.listen(8080, "0.0.0.0");
 
+  std::cout << "Certificate hash: " << hash << "\n";
   std::cout << "Server socket listening on port 8080 on host 0.0.0.0\n";
 
   std::cin.get(); // yield until further console input
@@ -56,6 +67,26 @@ int main() {
 
   return 0;
 }
+```
+![#f08650](https://placehold.co/4x4/f08650/f08650.png)
+**Server**
+```terminaloutput
+$ ./basic_server
+Certificate hash: ea57ae83a0a53cd45c9a2ec0f89bfdeaccf2ffeb47a0b01a290f2bd435b0450f
+Server socket listening on port 8080 on host 0.0.0.0
+192.168.0.4 said: Hello Server!
+```
+
+![#3580bb](https://placehold.co/4x4/3580bb/3580bb.png)
+**Client**
+```terminaloutput
+Connecting...
+Promise {<pending>}[[Prototype]]: Promise[[PromiseState]]: "fulfilled"[[PromiseResult]]: undefined
+VM146:25 Connected: supports-unreliable
+VM146:47 Sending reliable message: {methodId: 0, message: 'Hello Server!', bytes: Uint8Array(18)}bytes: Uint8Array(18) [0, 0, 0, 0, 72, 101, 108, 108, 111, 32, 83, 101, 114, 118, 101, 114, 33, 0, buffer: ArrayBuffer(18), byteLength: 18, byteOffset: 0, length: 18, Symbol(Symbol.toStringTag): 'Uint8Array']message: "Hello Server!"methodId: 0[[Prototype]]: Object
+VM146:57 Message sent, waiting for server response
+VM146:87 Received response: {message: 'Hello 192.168.0.4!', bytes: Uint8Array(18)}
+VM146:92 Test completed successfully
 ```
 
 *WebTransit is currently very new and may lack documentation in areas,
@@ -68,6 +99,9 @@ if there are any lacking QoL features and bugs please report it in issues.*
 - Synchronous and asynchronous execution models
 - Progressively disclosed API library model
 - Doxygen documentation
+
+# Extensions
+- `#include <web_methods/tls.h>` **Addons for TLS encryption and self-signing certificates with derived hashes**
 
 # Building
 

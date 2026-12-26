@@ -1,5 +1,6 @@
 
 #include <web_transit.h>
+#include <web_transit/tls.h>
 
 #include <format>
 #include <iostream>
@@ -34,9 +35,19 @@ int main() {
   const std::filesystem::path key{"server.key"};
   const std::filesystem::path cert{"server.crt"};
 
+  // self sign a certificate and use the derived hash to allow secure authentication without a CA
+  // https://www.w3.org/TR/webtransport/#dom-webtransportoptions-servercertificatehashes
+  const std::string hash =
+    web_transit::TlsUtilities::selfSignCertificate(
+      cert,
+      key,
+      "WebTransit Server"
+      );
+
   socket.applyCertificate(cert, key);
   socket.listen(8080, "0.0.0.0");
 
+  std::cout << "Certificate hash: " << hash << "\n";
   std::cout << "Server socket listening on port 8080 on host 0.0.0.0\n";
 
   std::cin.get(); // yield until further console input

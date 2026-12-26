@@ -351,7 +351,10 @@ void ServerSocket::addClientMethod(
     throw std::logic_error("Client method already registered");
 }
 
-void ServerSocket::removeMethod(const MethodId id, MethodRemovalScope removalScope) {
+void ServerSocket::removeMethod(
+  const MethodId id,
+  const MethodRemovalScope removalScope
+  ) {
   {
     std::lock_guard lock(methodsMutex);
 
